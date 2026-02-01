@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine 💖</title>
+<style>
+    body {
+        background: #ffd6e7;
+        font-family: Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+    .card {
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        text-align: center;
+        width: 320px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+    h2 {
+        margin-bottom: 25px;
+    }
+    button {
+        padding: 12px 25px;
+        border: none;
+        border-radius: 25px;
+        font-size: 16px;
+        cursor: pointer;
+        margin: 10px;
+    }
+    .yes {
+        background: #ff2f7a;
+        color: white;
+    }
+    .no {
+        background: #e0e0e0;
+    }
+</style>
+</head>
+<body>
+
+<div class="card">
+    <h2>💖 Nirali, will you be my Valentine? 💖</h2>
+    <button class="yes" onclick="yesClicked()">Yes</button>
+    <button class="no" onclick="noClicked()">No</button>
+    <p id="msg"></p>
+</div>
+
+<script>
+function yesClicked() {
+    document.body.innerHTML = "<h1 style='color:#ff2f7a'>Yay! 💕 I knew it 😍</h1>";
+}
+
+function noClicked() {
+    document.getElementById("msg").innerText = "No seems a bit shy 😌";
+}
+</script>
+
+</body>
+</html>
