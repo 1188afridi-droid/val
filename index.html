@@ -5,11 +5,6 @@
 <title>Be My Valentine 💖</title>
 
 <style>
-* {
-    box-sizing: border-box;
-    font-family: 'Segoe UI', sans-serif;
-}
-
 body {
     margin: 0;
     height: 100vh;
@@ -17,30 +12,14 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    overflow: hidden;
+    font-family: Arial, sans-serif;
 }
 
-/* Floating hearts */
-.heart {
-    position: absolute;
-    bottom: -20px;
-    font-size: 20px;
-    animation: float 6s linear infinite;
-    opacity: 0.7;
-}
-
-@keyframes float {
-    0% { transform: translateY(0); opacity: 0; }
-    10% { opacity: 1; }
-    100% { transform: translateY(-110vh); opacity: 0; }
-}
-
-/* Card */
 .card {
     background: white;
     padding: 30px;
     border-radius: 20px;
-    width: 320px;
+    width: 330px;
     text-align: center;
     box-shadow: 0 20px 40px rgba(0,0,0,0.2);
     animation: pop 0.8s ease;
@@ -53,7 +32,6 @@ body {
 
 h2 {
     color: #ff2f7a;
-    margin-bottom: 25px;
 }
 
 button {
@@ -62,21 +40,22 @@ button {
     padding: 12px 25px;
     font-size: 16px;
     cursor: pointer;
-    margin: 8px;
+    margin: 10px;
 }
 
-.yes {
-    background: #ff2f7a;
-    color: white;
-}
+.yes { background: #ff2f7a; color: white; }
+.no { background: #e0e0e0; }
 
-.no {
-    background: #e0e0e0;
-}
-
-#msg {
+img {
+    width: 100%;
+    border-radius: 15px;
     margin-top: 15px;
-    color: #777;
+    animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
 }
 </style>
 </head>
@@ -84,39 +63,29 @@ button {
 <body>
 
 <div class="card" id="card">
-    <h2>💖 Zeba Sait, will you be my Valentine? 💖</h2>
+    <h2>💖 Manoj Mogre, will you be my Valentine? 💖</h2>
+
     <button class="yes" onclick="yesClicked()">Yes 💕</button>
     <button class="no" onclick="noClicked()">No 🙈</button>
-    <p id="msg"></p>
+
+    <div id="result"></div>
 </div>
 
 <script>
-/* Yes button */
 function yesClicked() {
-    document.body.innerHTML = `
-        <h1 style="color:#ff2f7a; text-align:center; animation: pop 1s;">
-        Yayyy 💕<br>You just made my day 😍
-        </h1>
+    document.getElementById("card").innerHTML = `
+        <h2>Yayyy 💕</h2>
+        <p>You just made my heart smile 😍</p>
+        <img src="yes.jpg" alt="Happy">
     `;
 }
 
-/* No button */
 function noClicked() {
-    document.getElementById("msg").innerText = "No seems a bit shy 😌";
+    document.getElementById("result").innerHTML = `
+        <p>No seems a bit shy 😌</p>
+        <img src="no.jpg" alt="Shy">
+    `;
 }
-
-/* Floating hearts generator */
-setInterval(() => {
-    const heart = document.createElement("div");
-    heart.className = "heart";
-    heart.innerHTML = "💖";
-    heart.style.left = Math.random() * 100 + "vw";
-    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
-    document.body.appendChild(heart);
-
-    setTimeout(() => heart.remove(), 6000);
-}, 500);
 </script>
 
 </body>
-</html>
